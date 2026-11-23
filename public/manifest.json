@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Redact-then-Reason",
+  "short_name": "Redact→Reason",
+  "version": "0.1.0",
+  "description": "Use cloud AI on sensitive text. Gemini Nano hides personal details on your laptop, Gemini in the cloud does the writing, and the details come back locally.",
+  "minimum_chrome_version": "139",
+  "permissions": ["sidePanel", "contextMenus", "storage"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "Open Redact-then-Reason" },
+  "icons": { "128": "icon128.png" }
+}

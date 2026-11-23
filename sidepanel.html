@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Redact-then-Reason</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Redact<span>→</span>Reason</div>
+    <div id="net" class="pill">online</div>
+  </header>
+
+  <main>
+    <section class="card" id="step-input">
+      <h2><span class="n">1</span> Paste sensitive text</h2>
+      <textarea id="input" rows="8" placeholder="Paste an email, note or contract. Nothing is sent anywhere until you review it."></textarea>
+      <label class="row">Task
+        <select id="task"></select>
+      </label>
+      <textarea id="customTask" rows="2" class="hidden" placeholder="Describe the task"></textarea>
+      <button id="btnDetect" class="primary">Find personal details on this laptop</button>
+      <div id="dl" class="muted hidden"></div>
+    </section>
+
+    <section class="card hidden" id="step-review">
+      <h2><span class="n">2</span> Review what stays private <span class="badge device">On-device</span></h2>
+      <p class="muted" id="detectNote"></p>
+      <ul id="entities" class="entities"></ul>
+      <form id="addForm" class="row">
+        <input id="addText" placeholder="Missed something? Paste it here" />
+        <button type="submit">Hide it</button>
+      </form>
+      <h3>Exactly what will leave this laptop</h3>
+      <pre id="preview" class="preview"></pre>
+      <button id="btnSend" class="primary">Send redacted text to Gemini</button>
+    </section>
+
+    <section class="card hidden" id="step-result">
+      <h2><span class="n">3</span> Result</h2>
+      <div id="verify" class="verify"></div>
+      <pre id="output" class="output"></pre>
+      <div class="row">
+        <button id="btnCopy" class="primary">Copy</button>
+        <button id="btnReset">Start over</button>
+      </div>
+      <div class="counter" id="counter"></div>
+      <ol id="steps" class="steps"></ol>
+      <details>
+        <summary>What the cloud saw and said</summary>
+        <h4>Sent</h4><pre id="sent" class="preview"></pre>
+        <h4>Raw reply</h4><pre id="raw" class="preview"></pre>
+      </details>
+    </section>
+  </main>
+  <script type="module" src="/src/sidepanel.ts"></script>
+</body>
+</html>
