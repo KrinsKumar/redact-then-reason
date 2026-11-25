@@ -1,0 +1,19 @@
+{
+  "parameters": {
+    "redaction_rules": {
+      "defaultValue": { "useInAppDefault": true },
+      "description": "JSON array of {type, pattern, flags?, check?} regex rules. Invalid rules are dropped client-side.",
+      "valueType": "JSON"
+    },
+    "disabled_types": {
+      "defaultValue": { "value": "[]" },
+      "description": "JSON array of entity types not to redact, e.g. [\"DOB\"].",
+      "valueType": "JSON"
+    },
+    "cloud_model": {
+      "defaultValue": { "value": "gemini-3.5-flash" },
+      "description": "Cloud model for the Reason step.",
+      "valueType": "STRING"
+    }
+  }
+}

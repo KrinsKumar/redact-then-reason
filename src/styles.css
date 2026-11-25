@@ -45,3 +45,5 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2
 .counter { font-size: 13px; }
 .steps { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; }
 details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.pill.quiet { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+.row > select.type-pick { flex: 0 0 auto; width: auto; }

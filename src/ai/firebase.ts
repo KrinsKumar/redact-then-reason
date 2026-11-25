@@ -51,9 +51,14 @@ function setupAppCheck(app: FirebaseApp) {
 const label = (s: string | undefined, fallback: InferenceSourceLabel): InferenceSourceLabel =>
   s === 'on_device' ? 'on_device' : s === 'in_cloud' ? 'in_cloud' : fallback;
 
-export function createFirebaseBackend(): AiBackend {
+/** One Firebase app per side panel, with App Check on before any AI Logic call. */
+export function initFirebase(): FirebaseApp {
   const app = initializeApp(env.firebase);
   setupAppCheck(app);
+  return app;
+}
+
+export function createFirebaseBackend(app: FirebaseApp, cloudModel = env.cloudModel): AiBackend {
   const ai = getAI(app, { backend: new GoogleAIBackend() });
 
   const onDevice = {
@@ -71,7 +76,7 @@ export function createFirebaseBackend(): AiBackend {
   // Step 3: cloud only. It only ever receives redacted text.
   const reasonModel: GenerativeModel = getGenerativeModel(ai, {
     mode: InferenceMode.ONLY_IN_CLOUD,
-    inCloudParams: { model: env.cloudModel, systemInstruction: REASON_SYSTEM },
+    inCloudParams: { model: cloudModel, systemInstruction: REASON_SYSTEM },
   });
   // Offline mode: real text, so on-device only.
   const localModel: GenerativeModel = getGenerativeModel(ai, {

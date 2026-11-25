@@ -21,7 +21,12 @@ export class RedactFlow {
   entities: Entity[] = [];
   private nanoError?: string;
 
-  constructor(private ai: AiBackend, private rules?: RegexRule[]) {}
+  constructor(private ai: AiBackend, private rules?: RegexRule[], private disabledTypes: string[] = []) {}
+
+  configure(rules: RegexRule[], disabledTypes: string[]) {
+    this.rules = rules;
+    this.disabledTypes = disabledTypes;
+  }
 
   /** Step 1 — Detect (regex + on-device Nano). If Nano is unavailable, regex still runs and we say so. */
   async detect(text: string): Promise<Entity[]> {
@@ -40,7 +45,7 @@ export class RedactFlow {
       source = 'local_code';
       note = `Gemini Nano unavailable, fixed-format rules only: ${this.nanoError}`;
     }
-    this.entities = mergeEntities(text, fromRegex, fromNano);
+    this.entities = mergeEntities(text, fromRegex, fromNano).filter(e => !this.disabledTypes.includes(e.type));
     this.steps.push({ step: 'detect', source, ms: now() - t0, note });
     return this.entities;
   }

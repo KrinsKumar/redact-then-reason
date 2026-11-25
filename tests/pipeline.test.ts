@@ -124,3 +124,18 @@ describe('RedactFlow end to end with a fake model', () => {
     expect(flow.steps[0]).toMatchObject({ step: 'detect', source: 'local_code' });
   });
 });
+
+import { parseRules, parseTypes } from '../src/remote';
+describe('Remote Config parsing', () => {
+  it('drops invalid rules and keeps valid ones', () => {
+    const r = parseRules(JSON.stringify([{ type: 'EMAIL', pattern: '\\S+@\\S+' }, { type: 'NOPE', pattern: 'x' }, { type: 'PHONE', pattern: '(' }]));
+    expect(r?.map(x => x.type)).toEqual(['EMAIL']);
+    expect(parseRules('not json')).toBeNull();
+  });
+  it('parses disabled types', () => expect(parseTypes('["DOB","FOO"]')).toEqual(['DOB']));
+  it('disabled types are not redacted', async () => {
+    const flow = new RedactFlow({ prepare: async () => {}, detect: async () => ({ value: [], source: 'on_device', ms: 0 }), reason: async () => ({ value: '', source: 'in_cloud', ms: 0 }), local: async () => ({ value: '', source: 'on_device', ms: 0 }) }, undefined, ['DOB']);
+    const ents = await flow.detect('born 1990-01-02, email a@b.co');
+    expect(ents.map(e => e.type)).toEqual(['EMAIL']);
+  });
+});

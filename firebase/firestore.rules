@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Task templates: readable by the app (App Check enforced in the console), writable only by admins via the console.
+    match /templates/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    // Nothing else exists. User text is never stored.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

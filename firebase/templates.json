@@ -1,0 +1,7 @@
+[
+  { "id": "reply", "order": 1, "label": "Draft a reply", "task": "Write a warm, professional reply to this message. Answer every question it asks. Keep it under 150 words." },
+  { "id": "summary", "order": 2, "label": "Summarise", "task": "Summarise this text in 3 to 5 short bullet points, keeping who, what and when." },
+  { "id": "referral", "order": 3, "label": "Referral letter", "task": "Turn these notes into a concise, formal referral letter from the clinic to the specialist." },
+  { "id": "plain", "order": 4, "label": "Explain in plain language", "task": "Rewrite this in plain language at a grade 6 reading level, keeping every fact." },
+  { "id": "followup", "order": 5, "label": "Follow-up checklist", "task": "List the follow-up actions this message asks for, each with who does it and by when." }
+]
