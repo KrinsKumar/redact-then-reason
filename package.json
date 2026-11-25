@@ -6,7 +6,9 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "test": "vitest run",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "build:web": "tsc && VITE_APPCHECK_MODE=recaptcha vite build --outDir dist-web",
+    "deploy:web": "npm run build:web && firebase deploy --only hosting"
   },
   "keywords": [],
   "author": "",

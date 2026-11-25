@@ -35,6 +35,10 @@ npm test
 
 Then `chrome://extensions` → Developer mode → **Load unpacked** → `dist/`. Click the toolbar icon or right-click selected text → *Redact-then-Reason this selection*.
 
+### Hosted web version (for judges without the extension)
+The same panel runs as a normal web page in desktop Chrome with built-in AI enabled. It uses reCAPTCHA Enterprise for App Check:
+set `VITE_RECAPTCHA_SITE_KEY` in `.env.local`, then `npm run deploy:web` (Firebase Hosting).
+
 ### Firebase setup
 1. Create a Firebase project, enable **AI Logic** with the Gemini Developer API.
 2. Add a Web app and copy its config into `.env.local`.

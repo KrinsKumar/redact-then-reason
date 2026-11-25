@@ -1,5 +1,10 @@
 {
   "firestore": { "rules": "firebase/firestore.rules" },
   "remoteconfig": { "template": "firebase/remoteconfig.template.json" },
-  "functions": { "source": "functions" }
+  "functions": { "source": "functions" },
+  "hosting": {
+    "public": "dist-web",
+    "ignore": ["firebase.json", "**/.*", "manifest.json", "background.js"],
+    "rewrites": [{ "source": "**", "destination": "/sidepanel.html" }]
+  }
 }
