@@ -24,7 +24,7 @@ Every step shows an **On-device / Cloud / Local code** badge from the SDK's `res
 
 ## Run it
 
-Requirements: Chrome 139+ on desktop, with `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input` enabled.
+Requirements: desktop Chrome 139+ with built-in AI on: open `chrome://flags`, search **"Gemma 4 for Built-in AI"** (the hackathon FAQ's name for the on-device model flag) and enable it, plus `#prompt-api-for-gemini-nano-multimodal-input` if your Chrome version shows it. Restart Chrome.
 
 ```bash
 npm install
@@ -41,6 +41,10 @@ Then `chrome://extensions` → Developer mode → **Load unpacked** → `dist/`.
 3. **App Check** (required): for development, register a debug token and put it in `VITE_APPCHECK_DEBUG_TOKEN`.
    For the packaged extension, deploy `functions/` (`mintAppCheckToken`) and set `VITE_APPCHECK_MINT_URL`.
    MV3 extensions can't load reCAPTCHA's remote script, so the extension uses an App Check `CustomProvider`.
+
+## Disclosure
+Written with an AI coding assistant (Claude Code). No other pre-existing code is included. All sample text in the tests is fictional.
+All AI inference goes through Firebase AI Logic; the mock backend in `src/ai/mock.ts` is only used when no Firebase config is set, and the panel shows a "mock models" label when it is.
 
 ## License
 Apache-2.0
