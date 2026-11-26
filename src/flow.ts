@@ -19,7 +19,7 @@ export interface FlowResult {
 export class RedactFlow {
   steps: StepRecord[] = [];
   entities: Entity[] = [];
-  private nanoError?: string;
+  nanoError?: string;
 
   constructor(private ai: AiBackend, private rules?: RegexRule[], private disabledTypes: string[] = []) {}
 
@@ -31,6 +31,7 @@ export class RedactFlow {
   /** Step 1 — Detect (regex + on-device Nano). If Nano is unavailable, regex still runs and we say so. */
   async detect(text: string): Promise<Entity[]> {
     this.steps = [];
+    this.nanoError = undefined;
     const t0 = now();
     const fromRegex = detectRegex(text, this.rules);
     let fromNano: Entity[] = [];

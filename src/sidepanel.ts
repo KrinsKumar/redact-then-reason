@@ -148,7 +148,7 @@ $('btnSend').onclick = async () => {
       $('output').textContent = res.restored;
       $('verify').className = `verify ${res.report.level}`;
       $('verify').innerHTML = res.report.level === 'ok'
-        ? `Verified: nothing personal was sent, and every detail in the reply was restored locally.${res.report.notes.map(n => `<div class="muted">${esc(n)}</div>`).join('')}`
+        ? `${flow.nanoError ? 'Verified: no detected detail was sent, and every one was restored locally. Gemini Nano was unavailable, so names and other free-text details were not checked.' : 'Verified: nothing personal was sent, and every detail in the reply was restored locally.'}${res.report.notes.map(n => `<div class="muted">${esc(n)}</div>`).join('')}`
         : res.report.issues.map(i => `<div>${i.level === 'block' ? '⛔' : '⚠️'} ${esc(i.message)}</div>`).join('');
       $<HTMLButtonElement>('btnCopy').disabled = res.report.level === 'block';
       renderSteps(res.steps);
