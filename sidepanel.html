@@ -8,46 +8,79 @@
 </head>
 <body>
   <header class="top">
-    <div class="brand"><img src="icon32.png" alt="" width="20" height="20" class="logo">Redact<span>→</span>Reason</div>
+    <div class="brand"><img src="icon32.png" alt="" width="22" height="22" class="logo"><span>Redact<i>-then-</i>Reason</span></div>
     <div id="rules" class="pill quiet">rules: built-in</div>
     <div id="net" class="pill">online</div>
   </header>
 
+  <nav class="rail" id="rail" aria-label="Where each step runs">
+    <div class="zone laptop">
+      <span class="zl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.5h10v7H3zM1 12.5h14" /></svg>This laptop</span>
+      <div class="nodes"><span class="node" data-step="detect">Detect</span><span class="node" data-step="review">Redact</span></div>
+    </div>
+    <div class="zone cloud" id="zoneCloud">
+      <span class="zl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 12.5a3 3 0 0 1-.4-6 4 4 0 0 1 7.7 1 2.5 2.5 0 0 1-.3 5z" /></svg><span id="cloudLabel">Cloud</span></span>
+      <div class="nodes"><span class="node" data-step="reason">Reason</span></div>
+    </div>
+    <div class="zone laptop">
+      <span class="zl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.5h10v7H3zM1 12.5h14" /></svg>This laptop</span>
+      <div class="nodes"><span class="node" data-step="restore">Restore</span><span class="node" data-step="verify">Verify</span></div>
+    </div>
+  </nav>
+
   <main>
     <section class="card" id="step-input">
-      <h2><span class="n">1</span> Paste sensitive text</h2>
-      <textarea id="input" rows="8" placeholder="Paste an email, note or contract. Nothing is sent anywhere until you review it."></textarea>
-      <label class="row">Task
-        <select id="task"></select>
-      </label>
+      <div class="head">
+        <h2>Paste the sensitive text</h2>
+        <button id="btnSample" class="link" type="button">Use sample</button>
+      </div>
+      <textarea id="input" rows="8" placeholder="An email, a case note, a contract. Nothing is sent anywhere until you have reviewed it."></textarea>
+      <div class="field">
+        <span class="lbl">What should Gemini do with it?</span>
+        <div id="taskChips" class="chips" role="radiogroup" aria-label="Task"></div>
+        <select id="task" class="hidden" aria-hidden="true" tabindex="-1"></select>
+      </div>
       <textarea id="customTask" rows="2" class="hidden" placeholder="Describe the task"></textarea>
       <button id="btnDetect" class="primary">Find personal details on this laptop</button>
       <div id="dl" class="muted hidden"></div>
     </section>
 
     <section class="card hidden" id="step-review">
-      <h2><span class="n">2</span> Review what stays private <span class="badge device">On-device</span></h2>
+      <div class="head">
+        <h2>Review what stays private</h2>
+        <span class="badge device">On-device</span>
+      </div>
+      <div class="tally"><b id="tallyN">0</b><span id="tallyText">details will stay on this laptop</span></div>
       <p class="muted" id="detectNote"></p>
+
+      <div class="seg" role="tablist">
+        <button type="button" id="viewRedacted" class="on" role="tab">What Gemini will see</button>
+        <button type="button" id="viewOriginal" role="tab">Your original</button>
+      </div>
+      <div id="preview" class="doc"></div>
+
+      <h3>Details found</h3>
       <ul id="entities" class="entities"></ul>
-      <form id="addForm" class="row">
+      <form id="addForm" class="add">
         <input id="addText" placeholder="Missed something? Paste it here" />
         <select id="addType" class="type-pick"></select>
         <button type="submit">Hide it</button>
       </form>
-      <h3>Exactly what will leave this laptop</h3>
-      <pre id="preview" class="preview"></pre>
+
       <button id="btnSend" class="primary">Send redacted text to Gemini</button>
+      <p class="muted center" id="sendNote">Only the redacted version above is sent.</p>
     </section>
 
     <section class="card hidden" id="step-result">
-      <h2><span class="n">3</span> Result</h2>
+      <div class="head"><h2>Result</h2></div>
       <div id="verify" class="verify"></div>
-      <pre id="output" class="output"></pre>
-      <div class="row">
-        <button id="btnCopy" class="primary">Copy</button>
+      <div id="output" class="output"></div>
+      <div class="actions">
+        <button id="btnCopy" class="primary">Copy reply</button>
         <button id="btnReset">Start over</button>
       </div>
       <div class="counter" id="counter"></div>
+      <h3>Where each step ran</h3>
       <ol id="steps" class="steps"></ol>
       <details>
         <summary>What the cloud saw and said</summary>
