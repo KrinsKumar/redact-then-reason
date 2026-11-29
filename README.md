@@ -47,7 +47,7 @@ set `VITE_RECAPTCHA_SITE_KEY` in `.env.local`, then `npm run deploy:web` (Fireba
    MV3 extensions can't load reCAPTCHA's remote script, so the extension uses an App Check `CustomProvider`.
 
 ## Disclosure
-Written with an AI coding assistant (Claude Code). No other pre-existing code is included. All sample text in the tests is fictional.
+Written with an AI coding assistant (Claude Code). The logo was drawn as SVG with OpenAI Codex CLI. No other pre-existing code is included. All sample text in the tests is fictional.
 All AI inference goes through Firebase AI Logic; the mock backend in `src/ai/mock.ts` is only used when no Firebase config is set, and the panel shows a "mock models" label when it is.
 
 ## License
