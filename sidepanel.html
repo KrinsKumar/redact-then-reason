@@ -6,97 +6,95 @@
   <title>Redact-then-Reason</title>
   <link rel="stylesheet" href="/src/styles.css" />
 </head>
-<body>
+<body data-step="1">
   <header class="top">
-    <div class="brand"><svg class="logo" viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" class="tile"/><path d="M28 36h72v8H28Z M28 60h16v8H28Z M28 84h44v8H28Z M56 56h44v16H56Z"/><rect x="80" y="84" width="20" height="8" class="dot"/></svg><span>Redact<i>-then-</i>Reason</span></div>
-    <div id="rules" class="pill quiet">rules: built-in</div>
-    <div id="net" class="pill">online</div>
+    <div class="brand">
+      <img src="icon32.png" alt="" width="24" height="24" class="logo">
+      <div class="wordmark">Redact<span class="arrow">→</span>Reason</div>
+    </div>
+    <div class="status">
+      <div id="net" class="pill">online</div>
+    </div>
   </header>
 
-  <nav class="rail" id="rail" aria-label="Where each step runs">
-    <div class="zone laptop">
-      <span class="zl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.5h10v7H3zM1 12.5h14" /></svg>This laptop</span>
-      <div class="nodes"><span class="node" data-step="detect">Detect</span><span class="node" data-step="review">Redact</span></div>
-    </div>
-    <div class="zone cloud" id="zoneCloud">
-      <span class="zl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 12.5a3 3 0 0 1-.4-6 4 4 0 0 1 7.7 1 2.5 2.5 0 0 1-.3 5z" /></svg><span id="cloudLabel">Cloud</span></span>
-      <div class="nodes"><span class="node" data-step="reason">Reason</span></div>
-    </div>
-    <div class="zone laptop">
-      <span class="zl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.5h10v7H3zM1 12.5h14" /></svg>This laptop</span>
-      <div class="nodes"><span class="node" data-step="restore">Restore</span><span class="node" data-step="verify">Verify</span></div>
-    </div>
+  <nav class="stepper" aria-label="Progress">
+    <div class="st" data-s="1"><i>1</i>Paste</div>
+    <div class="st-line"></div>
+    <div class="st" data-s="2"><i>2</i>Review</div>
+    <div class="st-line"></div>
+    <div class="st" data-s="3"><i>3</i>Result</div>
   </nav>
 
   <main>
     <section class="card" id="step-input">
-      <div class="head">
-        <h2>Paste the sensitive text</h2>
-        <button id="btnSample" class="link" type="button">Use sample</button>
+      <div class="card-head">
+        <h2>Paste sensitive text</h2>
+        <button id="btnSample" class="link" type="button">Try a sample</button>
       </div>
-      <textarea id="input" rows="8" placeholder="An email, a case note, a contract. Nothing is sent anywhere until you have reviewed it."></textarea>
-      <div class="field">
-        <span class="lbl">What should Gemini do with it?</span>
-        <div id="taskChips" class="chips" role="radiogroup" aria-label="Task"></div>
-        <select id="task" class="hidden" aria-hidden="true" tabindex="-1"></select>
-      </div>
+      <p class="lede">Nothing leaves this laptop until you've seen exactly what will be sent.</p>
+      <textarea id="input" rows="7" placeholder="Paste an email, clinical note or contract…"></textarea>
+      <label class="field">
+        <span class="field-label">What should Gemini do?</span>
+        <select id="task"></select>
+      </label>
       <textarea id="customTask" rows="2" class="hidden" placeholder="Describe the task"></textarea>
-      <button id="btnDetect" class="primary">Find personal details on this laptop</button>
-      <div id="dl" class="muted hidden"></div>
+      <button id="btnDetect" class="primary">
+        <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 3a5.5 5.5 0 1 0 3.3 9.9l3.6 3.6 1.1-1.1-3.6-3.6A5.5 5.5 0 0 0 8.5 3Zm0 1.6a3.9 3.9 0 1 1 0 7.8 3.9 3.9 0 0 1 0-7.8Z"/></svg>
+        <span class="label">Find personal details on this laptop</span>
+      </button>
+      <div id="dl" class="progress hidden"></div>
     </section>
 
     <section class="card hidden" id="step-review">
-      <div class="head">
+      <div class="card-head">
         <h2>Review what stays private</h2>
         <span class="badge device">On-device</span>
       </div>
-      <div class="tally"><b id="tallyN">0</b><span id="tallyText">details will stay on this laptop</span></div>
-      <p class="muted" id="detectNote"></p>
-
-      <div class="seg" role="tablist">
-        <button type="button" id="viewRedacted" class="on" role="tab">What Gemini will see</button>
-        <button type="button" id="viewOriginal" role="tab">Your original</button>
-      </div>
-      <div id="preview" class="doc"></div>
-
-      <h3>Details found</h3>
+      <p class="lede" id="detectNote"></p>
       <ul id="entities" class="entities"></ul>
       <form id="addForm" class="add">
         <input id="addText" placeholder="Missed something? Paste it here" />
         <select id="addType" class="type-pick"></select>
-        <button type="submit">Hide it</button>
+        <button type="submit">Hide</button>
       </form>
 
+      <div class="boundary">
+        <div class="boundary-head">
+          <span>Exactly what leaves this laptop</span>
+          <span class="badge cloud">→ Cloud</span>
+        </div>
+        <pre id="preview" class="preview"></pre>
+      </div>
       <button id="btnSend" class="primary">Send redacted text to Gemini</button>
-      <p class="muted center" id="sendNote">Only the redacted version above is sent.</p>
     </section>
 
     <section class="card hidden" id="step-result">
-      <div class="head"><h2>Result</h2></div>
       <div id="verify" class="verify"></div>
-      <div id="output" class="output"></div>
+      <div class="doc">
+        <pre id="output" class="output"></pre>
+      </div>
       <div class="actions">
-        <button id="btnCopy" class="primary">Copy reply</button>
+        <button id="btnCopy" class="primary">Copy result</button>
         <button id="btnReset">Start over</button>
       </div>
       <div class="counter" id="counter"></div>
-      <h3>Where each step ran</h3>
-      <ol id="steps" class="steps"></ol>
+      <div class="pipeline">
+        <div class="pipeline-head"><span>Where each step ran</span></div>
+        <ol id="steps" class="steps"></ol>
+      </div>
       <details>
         <summary>What the cloud saw and said</summary>
         <h4>Sent</h4><pre id="sent" class="preview"></pre>
         <h4>Raw reply</h4><pre id="raw" class="preview"></pre>
       </details>
     </section>
-    <aside class="card intro" id="intro">
-      <div class="head"><h2>How it works</h2></div>
-      <ol>
-        <li><span class="badge device">This laptop</span><b>Detect and redact</b><p>Gemini Nano and local rules find names, addresses, health card numbers and more, and swap each for a placeholder.</p></li>
-        <li><span class="badge cloud">Cloud</span><b>Reason</b><p>Gemini writes the reply. It only ever sees the placeholders and your task.</p></li>
-        <li><span class="badge device">This laptop</span><b>Restore and verify</b><p>The real details are put back locally, then a check confirms nothing personal was sent.</p></li>
-      </ol>
-    </aside>
   </main>
+
+  <footer class="foot">
+    <span id="rules">rules: built-in</span>
+    <span class="dot-sep">·</span>
+    <span>Firebase AI Logic hybrid</span>
+  </footer>
   <script type="module" src="/src/sidepanel.ts"></script>
 </body>
 </html>
