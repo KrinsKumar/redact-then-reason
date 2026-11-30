@@ -8,7 +8,7 @@
 </head>
 <body>
   <header class="top">
-    <div class="brand"><img src="icon32.png" alt="" width="22" height="22" class="logo"><span>Redact<i>-then-</i>Reason</span></div>
+    <div class="brand"><svg class="logo" viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" class="tile"/><path d="M28 36h72v8H28Z M28 60h16v8H28Z M28 84h44v8H28Z M56 56h44v16H56Z"/><rect x="80" y="84" width="20" height="8" class="dot"/></svg><span>Redact<i>-then-</i>Reason</span></div>
     <div id="rules" class="pill quiet">rules: built-in</div>
     <div id="net" class="pill">online</div>
   </header>
@@ -88,6 +88,14 @@
         <h4>Raw reply</h4><pre id="raw" class="preview"></pre>
       </details>
     </section>
+    <aside class="card intro" id="intro">
+      <div class="head"><h2>How it works</h2></div>
+      <ol>
+        <li><span class="badge device">This laptop</span><b>Detect and redact</b><p>Gemini Nano and local rules find names, addresses, health card numbers and more, and swap each for a placeholder.</p></li>
+        <li><span class="badge cloud">Cloud</span><b>Reason</b><p>Gemini writes the reply. It only ever sees the placeholders and your task.</p></li>
+        <li><span class="badge device">This laptop</span><b>Restore and verify</b><p>The real details are put back locally, then a check confirms nothing personal was sent.</p></li>
+      </ol>
+    </aside>
   </main>
   <script type="module" src="/src/sidepanel.ts"></script>
 </body>

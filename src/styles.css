@@ -21,7 +21,8 @@ body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-seri
 /* header */
 .top { display: flex; align-items: center; gap: 6px; padding: 12px 14px 10px; }
 .brand { display: flex; align-items: center; gap: 9px; margin-right: auto; font: 600 17px/1 var(--serif); letter-spacing: -.01em; white-space: nowrap; }
-.brand .logo { border-radius: 6px; display: block; }
+.brand .logo { width: 26px; height: 26px; display: block; flex: none; }
+.logo .tile { fill: var(--card); stroke: var(--line); stroke-width: 4; } .logo path { fill: var(--ink); } .logo .dot { fill: var(--red); }
 .brand i { font-style: italic; font-weight: 400; color: var(--red); }
 .pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; line-height: 1; padding: 4px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
 .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--device); }
@@ -131,3 +132,42 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0 0; font: 12p
 details summary { cursor: pointer; color: var(--muted); font-size: 12.5px; }
 details h4 { margin: 10px 0 0; }
 .card { scroll-margin-top: 84px; }
+
+/* how it works: only shown beside the input on wide screens */
+.intro { display: none; }
+.intro ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: s; }
+.intro li { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 4px 12px; counter-increment: s; }
+.intro li::before { content: counter(s); grid-row: 1 / span 2; align-self: start; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 600 17px/1 var(--serif); background: var(--ink); color: var(--paper); }
+.intro li b { grid-column: 2; grid-row: 1; font-size: 16px; }
+.intro li .badge { grid-column: 3; grid-row: 1; }
+.intro li p { grid-column: 2 / -1; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+/* full-tab layout: input on the left, review and result on the right */
+@media (min-width: 900px) {
+  body { font-size: 15px; }
+  .top, .rail, main { padding-inline: max(24px, calc((100vw - 1180px) / 2)); }
+  .top { padding-top: 20px; padding-bottom: 14px; }
+  .brand { font-size: 22px; gap: 12px; } .brand .logo { width: 34px; height: 34px; }
+  .pill { font-size: 12.5px; padding: 6px 11px; }
+  .rail { gap: 8px; padding-top: 10px; padding-bottom: 14px; }
+  .zone { padding: 9px 9px 10px; gap: 8px; border-radius: 14px; }
+  .zl { font-size: 11.5px; gap: 6px; } .zl svg { width: 15px; height: 15px; }
+  .nodes { gap: 8px; } .node { font-size: 14px; padding: 10px 4px; border-radius: 9px; }
+  main { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: start; padding-top: 24px; padding-bottom: 48px; }
+  #step-input { grid-column: 1; grid-row: 1 / span 4; position: sticky; top: 112px; }
+  #step-review, #step-result, #intro { grid-column: 2; }
+  .intro { display: grid; }
+  #step-review:not(.hidden) ~ .intro, #step-result:not(.hidden) ~ .intro { display: none; }
+  .card { padding: 24px; gap: 16px; border-radius: 18px; scroll-margin-top: 112px; }
+  h2 { font-size: 23px; }
+  #input { min-height: 300px; font-size: 15.5px; line-height: 1.6; padding: 14px; }
+  .chips button { font-size: 14px; padding: 8px 14px; }
+  button.primary { padding: 15px; font-size: 16px; border-radius: 12px; }
+  .doc { font-size: 16px; padding: 18px; } .bar { font-size: 11.5px; padding: 5px 8px; }
+  .output { font-size: 16.5px; padding: 20px; }
+  .tally b { font-size: 52px; } .tally span { font-size: 16px; }
+  .val { font-size: 15px; } .type { font-size: 11px; }
+  .add { grid-template-columns: 1fr auto auto; } .add input { grid-column: auto; }
+  .counter b { font-size: 34px; } .counter div { padding: 14px 16px; font-size: 13.5px; }
+  .steps li { grid-template-columns: 90px auto 1fr; font-size: 14.5px; padding: 9px 0; }
+}
